@@ -32,14 +32,22 @@ public class QuizService {
 	}
 	
 	public ResponseEntity<List<QuestionWrapper>> getQuizQuestions(Integer id) {
-		Quiz quiz = quizDao.findById(id).get();
-		List<Integer> questionIds = quiz.getQuestionIds();
-		ResponseEntity<List<QuestionWrapper>> questions = quizInterface.getQuestionsFromId(questionIds);
-		return questions;
+	    Quiz quiz = quizDao.findById(id).get();
+	    List<Integer> questionIds = quiz.getQuestionIds();
+
+	    ResponseEntity<List<QuestionWrapper>> questions =
+	            quizInterface.getQuestionsFromId(questionIds);
+
+	    return ResponseEntity
+	            .status(questions.getStatusCode())
+	            .body(questions.getBody());
 	}
 	
 	public ResponseEntity<Integer> calculateResult(Integer id, List<Response> responses) {
-		ResponseEntity<Integer> score = quizInterface.getScore(responses);
-		return score;
+	    ResponseEntity<Integer> score = quizInterface.getScore(responses);
+
+	    return ResponseEntity
+	            .status(score.getStatusCode())
+	            .body(score.getBody());
 	}
 }
